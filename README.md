@@ -229,8 +229,6 @@ npm run dev
 ## 📚 Documents Associés
 
 - **[DOCUMENTATION.md](DOCUMENTATION.md)** : Spécifications complètes avec diagrammes de séquence, schéma relationnel Mongoose (ERD), pipeline middleware et modèle de sécurité.
-- **[client/README.md](client/README.md)** : Manuel de l'application cliente React 19.
-- **[server/README.md](server/README.md)** : Manuel de l'API Node.js / Express 5.
 
 ---
 
