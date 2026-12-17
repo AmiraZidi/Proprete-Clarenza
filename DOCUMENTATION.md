@@ -35,7 +35,7 @@
 
 **Propreté Clarenza** est une solution web complète pour une entreprise de nettoyage professionnel basée au Canada (Québec). La plateforme remplit un double rôle :
 1. **Portail Public / Vitrine Commerciale** : Présentation des prestations (résidentiel, commercial, fin de chantier), calculateur interactif de devis en ligne (selon surface en pi²/m² et fréquence), comparateur visuel avant/après intervention, formulaires de devis et de contact réactifs.
-2. **Espace d'Administration Sécurisé** : Tableau de bord privé permettant au dirigeant (M. Aldemiro) de visualiser les indicateurs clés en temps réel, gérer et filtrer les demandes de devis, répondre aux clients par email avec mise à jour automatique des statuts, et gérer les messages de contact et les services.
+2. **Espace d'Administration Sécurisé** : Tableau de bord privé permettant au dirigeant de visualiser les indicateurs clés en temps réel, gérer et filtrer les demandes de devis, répondre aux clients par email avec mise à jour automatique des statuts, et gérer les messages de contact et les services.
 
 ---
 
@@ -47,7 +47,7 @@ L'application repose sur une architecture client-serveur découplée (Single Pag
 flowchart TB
     subgraph Clients["Navigateurs & Terminaux Utilisateurs"]
         User["Visiteur / Client Public"]
-        AdminUser["Administrateur (M. Aldemiro)"]
+        AdminUser["Administrateur"]
     end
 
     subgraph CDN["Réseau Vercel Edge / CDN"]
@@ -68,7 +68,7 @@ flowchart TB
     end
 
     User -->|"HTTPS (Pages Publiques, Devis, Contact)"| FrontVercel
-    AdminUser -->|"HTTPS (Espace /pclarenzaadmin & /admindash)"| FrontVercel
+    AdminUser -->|"HTTPS (Espace d'administration)"| FrontVercel
 
     FrontVercel -->|"Requêtes API REST (JSON + JWT Bearer)"| APIRoute
     APIRoute --> AuthMW
@@ -157,7 +157,7 @@ graph TD
         ServicesPage["Services.jsx"]
         DevisPage["Devis.jsx"]
         ContactPage["Contact.jsx"]
-        Login["Login.jsx (/pclarenzaadmin)"]
+        Login["Login.jsx (connexion admin)"]
     end
 
     subgraph PagesProtegees["Espace Protégé"]
@@ -201,7 +201,7 @@ L'accès au tableau de bord administrateur (`/admindash`) est protégé par le c
 3. **États du Garde** :
    - `checking` : Affichage d'un indicateur de chargement propre ("Vérification de la session...").
    - `ok` : Rendu du composant enfant `AdminDashboard`.
-   - `denied` : Redirection automatique vers la route de connexion `/pclarenzaadmin`.
+   - `denied` : Redirection automatique vers la page de connexion admin.
 
 ```mermaid
 sequenceDiagram
@@ -218,7 +218,7 @@ sequenceDiagram
     Guard->>LocalStorage: getItem("clarenza_token")
     alt Aucun jeton trouvé
         LocalStorage-->>Guard: null
-        Guard-->>Router: Redirection vers /pclarenzaadmin
+        Guard-->>Router: Redirection vers la connexion admin
     else Jeton présent
         LocalStorage-->>Guard: "Bearer eyJhbGciOi..."
         Guard->>API: GET /api/auth/verify (Header Authorization)
@@ -227,7 +227,7 @@ sequenceDiagram
             Guard->>Dashboard: Rendu autorisé de l'interface
         else Jeton expiré ou invalide
             API-->>Guard: { authenticated: false }
-            Guard-->>Router: Redirection vers /pclarenzaadmin
+            Guard-->>Router: Redirection vers la connexion admin
         end
     end
 ```
@@ -244,7 +244,7 @@ Le fichier `client/src/services/api.js` centralise toutes les requêtes HTTP ave
 2. **Intercepteur de Réponse (Response Interceptor 401)** :
    - Capture toute réponse avec le code HTTP `401 Unauthorized`.
    - Supprime le jeton obsolète du `localStorage`.
-   - Redirige automatiquement l'utilisateur vers la mire de connexion `/pclarenzaadmin` (s'il n'y est pas déjà).
+   - Redirige automatiquement l'utilisateur vers la mire de connexion admin (s'il n'y est pas déjà).
 
 ---
 
@@ -446,8 +446,8 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Admin as M. Aldemiro (Admin)
-    participant UI as Login.jsx (/pclarenzaadmin)
+    actor Admin as Administrateur
+    participant UI as Login.jsx (connexion admin)
     participant AuthCtrl as authController.js
     participant Model as Admin.js (Bcrypt)
     participant Storage as localStorage (Navigateur)
