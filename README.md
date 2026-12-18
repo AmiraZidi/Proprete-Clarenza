@@ -2,19 +2,17 @@
 
 <div align="center">
 
-![Propreté Clarenza Logo](client/public/Logo.jpeg)
-
 **Plateforme web moderne de services de nettoyage et d'entretien professionnel**  
 *Vitrine commerciale interactive, calculateur de devis dynamique et espace d'administration sécurisé.*
 
-[![Frontend: React](https://img.shields.io/badge/Frontend-React%2019%20%7C%20Vite%208-61dafb.svg?style=for-the-badge&logo=react)](client/)
-[![Backend: Node/Express](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express%205-68a063.svg?style=for-the-badge&logo=node.js)](server/)
+![Frontend: React](https://img.shields.io/badge/Frontend-React%2019%20%7C%20Vite%208-61dafb.svg?style=for-the-badge&logo=react)
+![Backend: Node/Express](https://img.shields.io/badge/Backend-Node.js%20%7C%20Express%205-68a063.svg?style=for-the-badge&logo=node.js)
 [![Database: MongoDB](https://img.shields.io/badge/Database-MongoDB%20Atlas-47a248.svg?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/)
 [![Styling: Tailwind](https://img.shields.io/badge/Style-Tailwind%20CSS%20v4-38b2ac.svg?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
 [![Deploy: Vercel](https://img.shields.io/badge/Deploy-Vercel%20Serverless-black.svg?style=for-the-badge&logo=vercel)](https://vercel.com/)
-[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg?style=for-the-badge)](LICENSE)
+![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg?style=for-the-badge)
 
-[📖 Documentation Technique Détaillée](DOCUMENTATION.md) • [💻 Guide Frontend](client/README.md) • [⚙️ Guide Backend](server/README.md)
+[🌐 Site en ligne](https://propreteclarenza.ca/) • [📖 Documentation Technique Détaillée](DOCUMENTATION.md)
 
 </div>
 
@@ -35,12 +33,12 @@
 flowchart TB
     subgraph Users["Utilisateurs"]
         Visitor["Client Public / Visiteur"]
-        Admin["Administrateur (M. Aldemiro)"]
+        Admin["Administrateur"]
     end
 
     subgraph Frontend["Frontend SPA (React 19 + Vite 8)"]
         UI["Pages Publiques<br/>(Accueil, Services, Devis, Contact)"]
-        AdminUI["Espace Admin Protégé<br/>(/pclarenzaadmin & /admindash)"]
+        AdminUI["Espace Admin Protégé<br/>(connexion & tableau de bord)"]
         AxiosClient["Client Axios & Intercepteurs JWT"]
     end
 
